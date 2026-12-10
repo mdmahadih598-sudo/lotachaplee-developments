@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lotachaplee Developments Ltd. — Dream • Develop • Deliver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-950: #060f1c;
+    --navy-900: #0a192f;
+    --navy-800: #112645;
+    --navy-700: #193661;
+    --gold-500: #c9a24b;
+    --gold-400: #dfb964;
+    --gold-300: #ebd08d;
+    --gold-100: #fbf5e6;
+    --ivory: #faf9f6;
+    --white: #ffffff;
+    --slate-700: #2a394d;
+    --slate-500: #5c6b80;
+    --slate-300: #d6dde6;
+    --slate-100: #f1f4f8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--ivory);
+    color: var(--navy-900);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Navigation */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(6, 15, 28, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 162, 75, 0.22);
+    transition: background 0.3s ease;
+  }
+
+  .nav-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .brand-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-400);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.86);
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    color: var(--gold-400);
+  }
+
+  .nav-cta {
+    padding: 10px 20px;
+    border: 1px solid var(--gold-500);
+    border-radius: 4px;
+    color: var(--gold-300) !important;
+    font-weight: 600 !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold-500);
+    color: var(--navy-950) !important;
+  }
+
+  .mobile-toggle {
+    display: none;
+    background: none;
+    border: 1px solid rgba(201, 162, 75, 0.4);
+    color: var(--gold-300);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    padding-top: 78px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(125deg, rgba(6, 15, 28, 0.92) 0%, rgba(10, 25, 47, 0.78) 55%, rgba(6, 15, 28, 0.88) 100%),
+                url('1000904446.png') center/cover no-repeat;
+    color: var(--white);
+  }
+
+  .hero-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 72px 24px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+    margin-bottom: 18px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--gold-400);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 5vw, 4.35rem);
+    line-height: 1.06;
+    color: var(--white);
+    margin-bottom: 18px;
+  }
+
+  .hero h1 span {
+    color: var(--gold-400);
+    display: block;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .motto-bar {
+    font-size: 0.95rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-300);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 580px;
+    margin-bottom: 32px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+    color: var(--navy-950);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 14px 28px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(201, 162, 75, 0.3);
+  }
+
+  .btn-outline {
+    background: rgba(10, 25, 47, 0.65);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 14px 26px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold-400);
+    color: var(--gold-300);
+  }
+
+  .hero-card {
+    background: rgba(10, 25, 47, 0.86);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(201, 162, 75, 0.35);
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .hero-card-tag {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gold-400);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .hero-card h2 {
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .hero-card .location {
+    font-size: 0.88rem;
+    color: var(--gold-300);
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  .hero-card p {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 22px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    border-top: 1px solid rgba(201, 162, 75, 0.22);
+    padding-top: 18px;
+  }
+
+  .stat-box strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--gold-400);
+  }
+
+  .stat-box span {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  /* Section Base */
+  section {
+    padding: 92px 24px;
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    max-width: 680px;
+    margin-bottom: 52px;
+  }
+
+  .section-header.centered {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .section-header.centered .eyebrow {
+    justify-content: center;
+  }
+
+  .section-header h2 {
+    font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+    line-height: 1.12;
+    color: var(--navy-900);
+    margin-bottom: 14px;
+  }
+
+  .section-header p {
+    color: var(--slate-500);
+    font-size: 1rem;
+  }
+
+  /* Pillars / Core Businesses */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .pillar-card {
+    background: var(--white);
+    border: 1px solid var(--slate-300);
+    border-radius: 6px;
+    padding: 32px 26px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pillar-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--navy-900), var(--gold-500));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold-500);
+    box-shadow: 0 16px 36px rgba(10, 25, 47, 0.08);
+  }
+
+  .pillar-card:hover::after {
+    transform: scaleX(1);
+  }
+
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--gold-500);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .pillar-card h3 {
+    font-size: 1.55rem;
+    color: var(--navy-900);
+    margin-bottom: 10px;
+  }
+
+  .pillar-card p {
+    font-size: 0.92rem;
+    color: var(--slate-500);
+  }
+
+  /* Flagship Project: BayCloud Kuakata */
+  .flagship-section {
+    background: var(--navy-900);
+    color: var(--white);
+  }
+
+  .flagship-section .section-header h2 {
+    color: var(--white);
+  }
+
+  .flagship-section .section-header p {
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .flagship-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .flagship-media {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(201, 162, 75, 0.4);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+  }
+
+  .flagship-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .flagship-details h3 {
+    font-size: 2.2rem;
+    color: var(--gold-400);
+    margin-bottom: 8px;
+  }
+
+  .flagship-subtitle {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--gold-300);
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  .flagship-details p {
+    color: rgba(255, 255, 255, 0.84);
+    margin-bottom: 24px;
+    font-size: 0.98rem;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .feature-list li {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(201, 162, 75, 0.22);
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    color: var(--white);
+  }
+
+  .feature-list li span {
+    color: var(--gold-400);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+
+  /* About & Office */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .about-copy p {
+    color: var(--slate-700);
+    margin-bottom: 18px;
+    font-size: 0.98rem;
+  }
+
+  .office-box {
+    background: var(--white);
+    border: 1px solid var(--slate-300);
+    border-left: 4px solid var(--gold-500);
+    border-radius: 6px;
+    padding: 32px;
+  }
+
+  .office-box h3 {
+    font-size: 1.75rem;
+    color: var(--navy-900);
+    margin-bottom: 16px;
+  }
+
+  .info-row {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--slate-100);
+  }
+
+  .info-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .info-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--slate-500);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .info-value {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--navy-900);
+  }
+
+  /* Contact Section */
+  .contact-section {
+    background: var(--slate-100);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 44px;
+    align-items: start;
+  }
+
+  .contact-card {
+    background: var(--navy-900);
+    color: var(--white);
+    padding: 36px;
+    border-radius: 8px;
+  }
+
+  .contact-card h3 {
+    font-size: 1.9rem;
+    color: var(--gold-400);
+    margin-bottom: 12px;
+  }
+
+  .contact-card p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.94rem;
+    margin-bottom: 24px;
+  }
+
+  .contact-meta {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 0.92rem;
+  }
+
+  .contact-meta strong {
+    color: var(--gold-300);
+    display: block;
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .inquiry-form {
+    background: var(--white);
+    padding: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--slate-300);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--navy-900);
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--slate-300);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--navy-900);
+    background: var(--ivory);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold-500);
+    background: var(--white);
+  }
+
+  .form-status {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy-800);
+    min-height: 22px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--navy-950);
+    color: rgba(255, 255, 255, 0.75);
+    padding: 56px 24px 28px;
+    border-top: 1px solid rgba(201, 162, 75, 0.25);
+  }
+
+  .footer-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 0.86rem;
+  }
+
+  .footer-links a:hover {
+    color: var(--gold-400);
+  }
+
+  .footer-bottom {
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .hero-inner,
+    .flagship-grid,
+    .about-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pillars-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .mobile-toggle {
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 78px;
+      left: 0;
+      right: 0;
+      background: var(--navy-950);
+      flex-direction: column;
+      padding: 24px;
+      gap: 18px;
+      border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+    }
+
+    .nav-links.open {
+      display: flex;
+    }
+
+    .pillars-grid,
+    .feature-list,
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="#top" class="brand-lockup">
+      <!-- LCD Monogram SVG -->
+      <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LCD Monogram">
+        <rect x="2" y="2" width="96" height="96" rx="10" fill="#060f1c" stroke="#c9a24b" stroke-width="2"/>
+        <!-- D Outer -->
+        <path d="M44 20H58C75.673 20 90 32.536 90 48C90 63.464 75.673 76 58 76H44V67H58C70.703 67 81 58.493 81 48C81 37.507 70.703 29 58 29H44V20Z" fill="#dfb964"/>
+        <!-- L -->
+        <path d="M22 20H31V67H52V76H22V20Z" fill="#ebd08d"/>
+        <!-- C -->
+        <path d="M68 38.5C64.8 35.5 60.4 34 55.5 34C45.8 34 38 41.2 38 50C38 58.8 45.8 66 55.5 66C60.6 66 65.2 64.3 68.4 61.1L62.2 55.2C60.5 56.8 58.2 57.7 55.5 57.7C50.7 57.7 46.8 54.2 46.8 50C46.8 45.8 50.7 42.3 55.5 42.3C58.1 42.3 60.3 43.2 62 44.7L68 38.5Z" fill="#c9a24b"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">Lotachaplee</span>
+        <span class="brand-sub">Developments Ltd.</span>
+      </div>
+    </a>
+
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">&#9776;</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#business">Our Business</a></li>
+      <li><a href="#baycloud">BayCloud Kuakata</a></li>
+      <li><a href="#about">About &amp; Office</a></li>
+      <li><a href="#contact" class="nav-cta">Inquire Now</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Lotachaplee Developments Ltd.</div>
+      <h1>Building Landmarks Across <span>Hospitality &amp; Real Estate</span></h1>
+      <div class="motto-bar">Dream &bull; Develop &bull; Deliver</div>
+      <p>
+        We shape high-value destinations, residential developments, strategic land projects, and long-term investment opportunities—starting with our flagship coastal resort in Kuakata.
+      </p>
+      <div class="hero-actions">
+        <a href="#baycloud" class="btn-gold">Explore BayCloud Kuakata &rarr;</a>
+        <a href="#contact" class="btn-outline">Connect With Our Team</a>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <div class="hero-card-tag">Flagship Project &bull; 01</div>
+      <h2>BayCloud</h2>
+      <span class="location">5 Star Hotel &amp; Resort &bull; Kuakata</span>
+      <p>
+        Where the sea meets the sky—a signature beachfront hospitality destination designed for refined stays, coastal leisure, and enduring value.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong>5-Star</strong>
+          <span>Resort &amp; Hospitality</span>
+        </div>
+        <div class="stat-box">
+          <strong>4 Core Sectors</strong>
+          <span>Integrated Growth</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="business">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow">Four Pillars of Growth</div>
+      <h2>Hospitality, Real Estate, Land Development &amp; Investment</h2>
+      <p>
+        Every venture under Lotachaplee Developments Ltd. is structured around long-term value, disciplined execution, and lasting impact.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      <article class="pillar-card">
+        <div class="pillar-num">01</div>
+        <h3>Hospitality</h3>
+        <p>
+          Signature hotels and coastal resorts—led by BayCloud in Kuakata—crafted for memorable guest experiences and premium destination appeal.
+        </p>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-num">02</div>
+        <h3>Real Estate</h3>
+        <p>
+          Thoughtfully planned residential and commercial spaces built with enduring architecture, functional layouts, and strong market value.
+        </p>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-num">03</div>
+        <h3>Land Development</h3>
+        <p>
+          Strategic site planning, infrastructure readiness, and sustainable land transformation in high-potential locations.
+        </p>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-num">04</div>
+        <h3>Investment</h3>
+        <p>
+          Structured, transparent opportunities designed for investors seeking long-term appreciation across hospitality and property assets.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="flagship-section" id="baycloud">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">First Flagship Project</div>
+      <h2>BayCloud — 5 Star Hotel &amp; Resort, Kuakata</h2>
+      <p>
+        Our flagship coastal landmark blending panoramic ocean views, contemporary architecture, and resort-grade comfort.
+      </p>
+    </div>
+
+    <div class="flagship-grid">
+      <div class="flagship-media">
+        <img src="1000904446.png" alt="BayCloud 5 Star Hotel and Resort in Kuakata">
+      </div>
+
+      <div class="flagship-details">
+        <h3>BayCloud</h3>
+        <span class="flagship-subtitle">Where the Sea Meets the Sky &bull; Kuakata</span>
+        <p>
+          Positioned as the centerpiece of Lotachaplee Developments Ltd., BayCloud brings together coastal serenity, modern hospitality standards, and high-growth tourism potential in Kuakata.
+        </p>
+
+        <ul class="feature-list">
+          <li><span>&#10003;</span> Beachfront Resort Setting</li>
+          <li><span>&#10003;</span> Swimming &amp; Leisure Zones</li>
+          <li><span>&#10003;</span> Family &amp; Guest Comfort</li>
+          <li><span>&#10003;</span> Prime Investment Appeal</li>
+        </ul>
+
+        <a href="#contact" class="btn-gold">Request Project Details</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-copy">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <div class="eyebrow">About Lotachaplee</div>
+          <h2>Driven by Vision, Grounded in Execution</h2>
+        </div>
+        <p>
+          <strong>Lotachaplee Developments Ltd.</strong> operates on a clear promise: <strong>Dream &bull; Develop &bull; Deliver</strong>. From initial land acquisition and master planning to hospitality operations and investment stewardship, we focus on clear standards and dependable delivery.
+        </p>
+        <p>
+          You can easily update any project details, contact numbers, or portfolio milestones as our developments progress.
+        </p>
+      </div>
+
+      <div class="office-box">
+        <h3>Corporate Office</h3>
+        <div class="info-row">
+          <span class="info-label">Company Name</span>
+          <span class="info-value">Lotachaplee Developments Ltd.</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Office Location</span>
+          <span class="info-value">Dhanmondi, Dhaka, Bangladesh</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Flagship Project</span>
+          <span class="info-value">BayCloud (5 Star Hotel &amp; Resort, Kuakata)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Core Focus</span>
+          <span class="info-value">Hospitality &bull; Real Estate &bull; Land Development &bull; Investment</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Speak With Lotachaplee Developments Ltd.</h2>
+      <p>
+        Reach out regarding BayCloud Kuakata, upcoming developments, or partnership and investment inquiries.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Office &amp; Inquiries</h3>
+        <p>
+          Visit or contact our team in Dhanmondi to learn more about our current and upcoming projects.
+        </p>
+        <ul class="contact-meta">
+          <li>
+            <strong>Office Address</strong>
+            Dhanmondi, Dhaka
+          </li>
+          <li>
+            <strong>Phone</strong>
+            +880 1XXX-XXXXXX (Update anytime)
+          </li>
+          <li>
+            <strong>Email</strong>
+            info@lotachapleedevelopments.com (Update anytime)
+          </li>
+        </ul>
+      </div>
+
+      <form class="inquiry-form" id="inquiryForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone or Email</label>
+            <input type="text" id="phone" name="phone" placeholder="+880... or email@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="interest">Area of Interest</label>
+          <select id="interest" name="interest">
+            <option value="BayCloud Kuakata">BayCloud — Kuakata Resort</option>
+            <option value="Hospitality">Hospitality</option>
+            <option value="Real Estate">Real Estate</option>
+            <option value="Land Development">Land Development</option>
+            <option value="Investment">Investment</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your inquiry..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-gold">Send Inquiry</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="brand-lockup">
+        <div class="brand-text">
+          <span class="brand-name">Lotachaplee Developments Ltd.</span>
+          <span class="brand-sub">Dream &bull; Develop &bull; Deliver</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#business">Hospitality</a>
+        <a href="#business">Real Estate</a>
+        <a href="#business">Land Development</a>
+        <a href="#business">Investment</a>
+        <a href="#baycloud">BayCloud</a>
+        <a href="#contact">Dhanmondi Office</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Lotachaplee Developments Ltd. All rights reserved.</span>
+      <span>Dhanmondi, Dhaka &bull; Kuakata</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const mobileToggle = document.getElementById('mobileToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  mobileToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+    });
+  });
+
+  const inquiryForm = document.getElementById('inquiryForm');
+  const formStatus = document.getElementById('formStatus');
+
+  inquiryForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    formStatus.textContent = `Thank you, ${name || 'valued guest'}. Your inquiry note is ready—connect this form to your email or backend when launching live.`;
+    inquiryForm.reset();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
